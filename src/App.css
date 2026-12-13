@@ -1,0 +1,188 @@
+/* Component styles for the Student Record App. */
+
+.app { min-height: 100vh; }
+
+/* --- header -------------------------------------------------------------- */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1.1rem 1.5rem;
+  background: linear-gradient(120deg, var(--navy), var(--navy-2));
+  color: #fff;
+}
+.nav h1 { font-size: 1.4rem; font-weight: 700; }
+.nav .muted { color: rgb(255 255 255 / 0.72); font-size: 0.85rem; }
+
+.pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgb(255 255 255 / 0.3);
+}
+.pill.on  { background: rgb(255 255 255 / 0.18); color: #fff; }
+.pill.off { background: rgb(0 0 0 / 0.18); color: rgb(255 255 255 / 0.7); }
+
+/* --- layout -------------------------------------------------------------- */
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.1rem 1.25rem;
+}
+
+.muted { color: var(--muted); margin: 0; }
+.pad { padding: 1.5rem 0; }
+
+.error {
+  background: var(--red-light);
+  border-left: 4px solid var(--red);
+  color: #8e2c27;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  margin: 0 0 1rem;
+}
+
+/* --- stats --------------------------------------------------------------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+.stat {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.85rem 1rem;
+  text-align: center;
+}
+.stat-value { display: block; font-size: 1.6rem; font-weight: 700; color: var(--navy); }
+.stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* --- form ---------------------------------------------------------------- */
+.form { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.25rem; }
+.form h2 { font-size: 1.05rem; color: var(--navy); }
+.field { display: flex; flex-direction: column; gap: 0.25rem; flex: 1; }
+.field label { font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+.row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+.actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+button.ghost  { background: transparent; color: var(--navy-2); border: 1px solid var(--line); }
+button.ghost:hover:not(:disabled) { background: var(--sky-light); }
+button.danger { background: transparent; color: var(--red); border: 1px solid #f0c9c7; }
+button.danger:hover:not(:disabled) { background: var(--red-light); }
+button.ai     { background: var(--violet); }
+button.ai:hover:not(:disabled) { background: #5b41a3; }
+button.small  { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+
+/* --- toolbar ------------------------------------------------------------- */
+.toolbar { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+.search { max-width: 320px; }
+
+/* --- student cards ------------------------------------------------------- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1rem;
+}
+.student { display: flex; flex-direction: column; gap: 0.6rem; }
+/* compact buttons so all three fit on one line inside a narrow card */
+.student .actions button { padding: 0.42rem 0.66rem; font-size: 0.82rem; }
+.student .actions { margin-top: auto; }
+.student-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem; }
+.student h3 { font-size: 1.02rem; }
+.student .muted { font-size: 0.82rem; }
+
+.badge {
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+.badge.pass { background: var(--green-light); color: var(--green); }
+.badge.fail { background: var(--red-light); color: var(--red); }
+
+.star {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #97600f;
+  background: #fff6e5;
+  border-radius: 6px;
+  padding: 0.2rem 0.5rem;
+  align-self: flex-start;
+}
+
+/* --- AI output ----------------------------------------------------------- */
+.ai-box {
+  background: var(--violet-light);
+  border-left: 3px solid var(--violet);
+  border-radius: 8px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.88rem;
+  white-space: pre-wrap;   /* keeps the model's line breaks */
+}
+.ai-box p { margin: 0.25rem 0 0; }
+.ai-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--violet);
+}
+
+/* --- chat ---------------------------------------------------------------- */
+.chat-fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  background: var(--violet);
+  box-shadow: var(--shadow);
+  padding: 0.75rem 1.25rem;
+}
+.chat-fab:hover { background: #5b41a3; }
+
+.chat {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: min(360px, calc(100vw - 2.5rem));
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
+  z-index: 10;
+}
+.chat-head { display: flex; justify-content: space-between; align-items: center; }
+.chat-log { display: flex; flex-direction: column; gap: 0.45rem; max-height: 300px; overflow-y: auto; }
+.bubble {
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  max-width: 85%;
+  white-space: pre-wrap;
+}
+.bubble.user  { background: var(--sky-light); align-self: flex-end; }
+.bubble.model { background: #f2f4f7; align-self: flex-start; }
+.chat-input { display: flex; gap: 0.4rem; }
+
+/* --- small screens ------------------------------------------------------- */
+@media (max-width: 560px) {
+  .nav { flex-direction: column; align-items: flex-start; }
+  .row { flex-direction: column; }
+  .toolbar { flex-direction: column; align-items: stretch; }
+  .search { max-width: none; }
+}

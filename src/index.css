@@ -1,0 +1,65 @@
+/* Global resets and design tokens.
+   Component styles live in App.css. */
+
+:root {
+  --navy: #0b3d6b;
+  --navy-2: #0f4c85;
+  --sky: #3fa1e0;
+  --sky-light: #e8f3fc;
+  --ink: #1b2533;
+  --muted: #5b6b7f;
+  --line: #d6e3f0;
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --green: #1e8e5a;
+  --green-light: #e7f6ee;
+  --red: #c2413b;
+  --red-light: #fceded;
+  --violet: #6b4fbb;
+  --violet-light: #f1edfb;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgb(16 36 58 / 0.06), 0 4px 16px rgb(16 36 58 / 0.08);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; line-height: 1.25; }
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-weight: 600;
+  background: var(--sky);
+  color: #fff;
+  transition: background 0.15s, opacity 0.15s;
+}
+button:hover:not(:disabled) { background: #2b8bc9; }
+button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+input, select {
+  font: inherit;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+}
+input:focus, select:focus {
+  outline: 2px solid var(--sky);
+  outline-offset: 1px;
+  border-color: var(--sky);
+}
